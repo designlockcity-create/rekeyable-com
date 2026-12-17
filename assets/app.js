@@ -1,0 +1,88 @@
+/* rekeyable.com draft — tiny static cart.
+   No server, no app, no cost: the cart is kept in the browser (localStorage) and
+   "Check out" sends the buyer to a Shopify cart permalink on lockcity.com:
+   https://lockcity.com/cart/<variant_id>:<qty>,<variant_id>:<qty> */
+(function () {
+  var STORE = "https://lockcity.com";
+  var KEY = "rekeyable-draft-cart-v1";
+  var cart = {};
+  try { cart = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { cart = {}; }
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var money = function (n) { return "$" + Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
+
+  // card controls: variant select updates price and the no-JS permalink
+  $$(".pcard").forEach(function (card) {
+    var sel = $(".var-select", card), now = $(".price-now", card), btn = $(".add-btn", card), qty = $(".qty-in", card);
+    function sync() {
+      var o = sel.options[sel.selectedIndex];
+      now.textContent = money(o.dataset.price);
+      btn.href = STORE + "/cart/" + o.value + ":" + (parseInt(qty.value, 10) || 1);
+    }
+    var firstOk = $$("option", sel).filter(function (o) { return !o.disabled; })[0];
+    if (firstOk) sel.value = firstOk.value;
+    sel.addEventListener("change", sync); qty.addEventListener("input", sync); sync();
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      var o = sel.options[sel.selectedIndex], q = Math.max(1, parseInt(qty.value, 10) || 1), id = o.value;
+      var title = $(".pcard-title a", card).textContent.trim();
+      var img = $(".pcard-img img", card).getAttribute("src");
+      if (cart[id]) cart[id].qty += q;
+      else cart[id] = { qty: q, title: title, variant: sel.hidden || o.dataset.title === "Default Title" ? "" : o.dataset.title, price: o.dataset.price, img: img };
+      save(); render(); openDrawer();
+    });
+  });
+
+  var drawer = $("#drawer"), shade = $("#drawerShade"), body = $("#drawerBody");
+  function openDrawer() { drawer.hidden = false; shade.hidden = false; }
+  function closeDrawer() { drawer.hidden = true; shade.hidden = true; }
+  $("#cartOpen").addEventListener("click", function () { closeMenu(); openDrawer(); });
+  $("#cartClose").addEventListener("click", closeDrawer);
+  shade.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(); });
+
+  function render() {
+    var ids = Object.keys(cart), count = 0, sub = 0;
+    if (!ids.length) body.innerHTML = '<p class="cart-empty">Your cart is empty. Pick a keying option on a product card and choose Add to cart.</p>';
+    else body.innerHTML = ids.map(function (id) {
+      var c = cart[id]; count += c.qty; sub += c.qty * c.price;
+      return '<div class="ci" data-id="' + id + '"><img src="' + c.img + '" alt=""><div><h4>' + c.title + '</h4>' + (c.variant ? '<small>' + c.variant + '</small>' : '') +
+        '<div class="ci-q"><button type="button" data-a="dec" aria-label="Fewer">−</button><span>' + c.qty + '</span><button type="button" data-a="inc" aria-label="More">+</button><button type="button" class="ci-rm" data-a="rm">Remove</button></div></div><b>' + money(c.qty * c.price) + '</b></div>';
+    }).join("");
+    $("#cartCount").textContent = count; $("#drawerSub").textContent = money(sub);
+    $("#checkoutBtn").href = ids.length ? STORE + "/cart/" + ids.map(function (id) { return id + ":" + cart[id].qty; }).join(",") : STORE + "/cart";
+  }
+  body.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-a]"); if (!b) return;
+    var id = b.closest(".ci").dataset.id, a = b.dataset.a;
+    if (a === "inc") cart[id].qty++; else if (a === "dec") { cart[id].qty--; if (cart[id].qty < 1) delete cart[id]; } else delete cart[id];
+    save(); render();
+  });
+  render();
+
+  // hamburger: checkbox does the open/close (works without JS). JS closes it
+  // on Escape, after a nav click, and when the cart opens.
+  var navToggle = $("#navToggle");
+  function closeMenu() { if (navToggle) navToggle.checked = false; }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+  $$("#mainNav a").forEach(function (a) { a.addEventListener("click", closeMenu); });
+
+  // catalog filters
+  var chips = $$(".chip");
+  if (chips.length) {
+    var state = { brand: "", mat: "" };
+    chips.forEach(function (ch) {
+      ch.addEventListener("click", function () {
+        state[ch.dataset.filter] = ch.dataset.val;
+        chips.filter(function (c) { return c.dataset.filter === ch.dataset.filter; }).forEach(function (c) { c.classList.toggle("on", c === ch); });
+        var shown = 0, all = $$(".pcard");
+        all.forEach(function (c) {
+          var ok = (!state.brand || c.dataset.brand === state.brand) && (!state.mat || c.dataset.mat === state.mat);
+          c.hidden = !ok; if (ok) shown++;
+        });
+        $("#resultCount").textContent = "Showing " + shown + " of " + all.length;
+      });
+    });
+  }
+})();

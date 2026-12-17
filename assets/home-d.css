@@ -1,0 +1,32 @@
+/* Home D: blend of A (split hero, explainer cards, KD/KA/MK cards), B (filterable shop), C (contents, steps, table, FAQ).
+   Same palette as styles.css. */
+.d-tocbar{background:var(--ink);color:#fff;border-bottom:6px solid var(--green)}
+.d-tocbar-in{display:flex;align-items:center;gap:22px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.d-tocbar p{margin:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#9fd9bd;white-space:nowrap}
+.d-tocbar ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 4px;counter-reset:toc}
+.d-tocbar li{counter-increment:toc;display:flex;align-items:center}
+.d-tocbar li+li::before{content:"";width:1px;height:14px;background:#555;margin:0 10px}
+.d-tocbar a{color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.d-tocbar a::before{content:counter(toc) ". ";color:#9fd9bd;font-weight:800}
+.d-tocbar a:hover{text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:4px}
+
+.d-shop{border-top:2px solid var(--ink)}
+.d-shop-head{margin-bottom:26px}
+.d-more{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.d-more .btn{min-width:240px;text-align:center}
+
+.d-cores{margin-top:44px;padding-top:32px;border-top:1px solid var(--g300)}
+.d-sub{font-size:22px;margin-bottom:4px}
+.d-cores .two{margin-top:18px}
+
+#ordering .tags{margin-bottom:8px}
+#ordering .steps-4{margin-top:34px}
+
+@media (max-width:900px){
+  .d-tocbar-in{align-items:flex-start;flex-direction:column;gap:6px}
+  .d-tocbar ol{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;width:100%}
+  .d-tocbar li+li::before{display:none}
+}
+@media (max-width:560px){
+  .d-more .btn{width:100%;min-width:0}
+}
