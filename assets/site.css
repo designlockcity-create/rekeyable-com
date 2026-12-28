@@ -41,3 +41,8 @@
 .c-table{border:1px solid var(--g300)}
 .c-table th,.c-table td{border-bottom:1px solid var(--g300)}
 .c-table thead th{border-bottom-color:var(--ink)}
+
+/* pink cards: no black bar; brand in black, SKU right-aligned on the same line */
+.pink-card .pcard-tag{background:none;color:var(--ink);padding:0 0 8px;flex-wrap:nowrap;gap:10px}
+.pink-card .pcard-tag > span:first-child{white-space:nowrap}
+.pink-card .pcard-model{margin-left:auto;white-space:nowrap;color:#fff}
