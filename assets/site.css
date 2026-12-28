@@ -11,7 +11,7 @@
 .s-faq-group{margin-bottom:40px}
 .s-faq-group h2{font-size:24px}
 .s-contact{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.s-contact-card{border:2px solid var(--ink);background:#fff;padding:26px;box-shadow:8px 8px 0 var(--green)}
+.s-contact-card{border:2px solid var(--g300);background:#fff;padding:26px;box-shadow:8px 8px 0 var(--green)}
 .s-contact-card h2{font-size:26px;margin-bottom:8px}
 .s-contact-card p{color:var(--charcoal)}
 .s-phone{display:block;font-size:34px;font-weight:800;color:var(--ink);text-decoration:none;margin:4px 0 10px}
