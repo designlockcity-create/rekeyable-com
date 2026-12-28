@@ -24,3 +24,5 @@
 #what,#how,#ordering{background:var(--white,#fff)}
 #pink-rekeyable,#faq{background:var(--g100)}
 #shop:not(.s-catalog){background:#F5F4F5}
+
+#ordering .steps li{border:1px solid var(--g300)}
