@@ -241,3 +241,14 @@ h1 span,h2 span{color:var(--green)}
 }
 .ci .ci-q .ci-rm{width:auto;height:auto;border:0}
 @media (max-width:560px){.cart-btn span{display:none}.cart-btn{padding:10px}.head-in{gap:10px}.menu-label{display:none}.menu-btn{padding:9px 10px}}
+
+/* keying buttons + labeled dropdowns on product cards */
+.pick{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.pick-row{display:flex;flex-direction:column;gap:5px}
+.pick-label{font:700 11px "Archivo";letter-spacing:.08em;text-transform:uppercase;color:var(--charcoal)}
+.key-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.key-btn{font:700 11.5px "Archivo";letter-spacing:.03em;line-height:1.2;padding:9px 4px;border:1.5px solid var(--g300);background:#fff;color:var(--ink);cursor:pointer;text-align:center}
+.key-btn:hover{border-color:var(--green)}
+.key-btn.on{background:var(--green);border-color:var(--green);color:#fff}
+.key-btn:disabled{opacity:.4;cursor:not-allowed}
+.pick .var-select{margin-top:0}
