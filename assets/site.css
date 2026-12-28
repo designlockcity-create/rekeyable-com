@@ -18,3 +18,8 @@
 .s-contact-card .btn{margin-top:8px}
 .s-small{font-size:13px;margin-top:12px}
 @media (max-width:900px){.s-contact{grid-template-columns:1fr}.s-pagehead{padding:28px 0 30px}}
+
+/* Section separation: alternate white and light grey backgrounds */
+.hero,.s-pagehead{background:var(--g100)}
+#what,#how,#ordering{background:var(--white,#fff)}
+#shop:not(.s-catalog),#pink-rekeyable,#faq{background:var(--g100)}
