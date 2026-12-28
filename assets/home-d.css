@@ -10,12 +10,12 @@
 .d-tocbar a::before{content:counter(toc) ". ";color:#9fd9bd;font-weight:800}
 .d-tocbar a:hover{text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:4px}
 
-.d-shop{border-top:2px solid var(--g300)}
+.d-shop{border-top:0}
 .d-shop-head{margin-bottom:26px}
 .d-more{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
 .d-more .btn{min-width:240px;text-align:center}
 
-.d-cores{margin-top:44px;padding-top:32px;border-top:1px solid var(--g300)}
+.d-cores{margin-top:44px;padding-top:32px;border-top:0}
 .d-sub{font-size:22px;margin-bottom:4px}
 .d-cores .two{margin-top:18px}
 
