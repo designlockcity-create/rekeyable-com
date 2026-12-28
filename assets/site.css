@@ -34,3 +34,10 @@
   .request-in{grid-template-columns:1fr;gap:28px}
   .request-box{max-width:460px}
 }
+
+/* light grey borders: cylinder/core panels, keying cards, keying table */
+#cores .panel{border:1px solid var(--g300)}
+.tag{border:1px solid var(--g300);clip-path:none}
+.c-table{border:1px solid var(--g300)}
+.c-table th,.c-table td{border-bottom:1px solid var(--g300)}
+.c-table thead th{border-bottom-color:var(--ink)}
