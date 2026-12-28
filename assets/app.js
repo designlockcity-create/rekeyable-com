@@ -22,6 +22,7 @@
     if (/["\u2033]|mm\b/.test(p)) return "shackle";
     return "color";
   }
+  var SWATCH = { red: "#C8202F", yellow: "#F2C230", blue: "#1F5FB5", orange: "#F07A1A", green: "#2E8B3E", brown: "#6B4426", black: "#1E1E1E", purple: "#6A3FA0", clear: "#FFFFFF" };
   function buildPicker(card, sel) {
     var opts = $$("option", sel).map(function (o) {
       var parts = { key: null, color: null, shackle: null };
@@ -44,7 +45,9 @@
       return '<label class="pick-row" for="' + uid + '-' + kind + '"><span class="pick-label">' + label + '</span><select id="' + uid + '-' + kind + '" class="var-select pick-' + kind + '" data-kind="' + kind + '">' +
         list.map(function (v) { return '<option>' + v.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</option>'; }).join("") + '</select></label>';
     }
-    if (colors.length) h += dd("color", "Color", colors);
+    var esc = function (v) { return v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+    if (colors.length) h += '<div class="pick-row"><span class="pick-label">Color: <b class="sw-name"></b></span><div class="swatches" role="group" aria-label="Color">' +
+      colors.map(function (c) { var hex = SWATCH[c.toLowerCase()] || "#ccc"; return '<button type="button" class="swatch' + (c.toLowerCase() === "clear" ? " sw-clear" : "") + '" data-color="' + esc(c) + '" title="' + esc(c) + '" aria-label="' + esc(c) + '" aria-pressed="false" style="--sw:' + hex + '"></button>'; }).join("") + '</div></div>';
     if (shackles.length) h += dd("shackle", "Shackle length", shackles);
     wrap.innerHTML = h;
     sel.parentNode.insertBefore(wrap, sel);
@@ -65,9 +68,15 @@
         b.disabled = !match({ key: b.dataset.key, color: state.color, shackle: state.shackle }).length && !match({ key: b.dataset.key }).length;
       });
       $$("select[data-kind]", wrap).forEach(function (s) { s.value = state[s.dataset.kind]; });
+      $$(".swatch", wrap).forEach(function (b) {
+        var on = b.dataset.color === state.color;
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      var nm = $(".sw-name", wrap); if (nm) nm.textContent = state.color || "";
       if (sel.value !== hit.el.value) { sel.value = hit.el.value; sel.dispatchEvent(new Event("change")); }
     }
     $$(".key-btn", wrap).forEach(function (b) { b.addEventListener("click", function () { state.key = b.dataset.key; apply("key"); }); });
+    $$(".swatch", wrap).forEach(function (b) { b.addEventListener("click", function () { state.color = b.dataset.color; apply("color"); }); });
     $$("select[data-kind]", wrap).forEach(function (s) { s.addEventListener("change", function () { state[s.dataset.kind] = s.value; apply(s.dataset.kind); }); });
     apply("key");
   }

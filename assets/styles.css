@@ -252,3 +252,10 @@ h1 span,h2 span{color:var(--green)}
 .key-btn.on{background:var(--charcoal);border-color:var(--charcoal);color:#fff}
 .key-btn:disabled{opacity:.4;cursor:not-allowed}
 .pick .var-select{margin-top:0}
+
+.swatches{display:flex;flex-wrap:wrap;gap:6px}
+.swatch{width:24px;height:24px;border-radius:50%;background:var(--sw);border:2px solid #fff;box-shadow:0 0 0 1px var(--g300);cursor:pointer;padding:0}
+.swatch.sw-clear{background:repeating-conic-gradient(#e3e6ea 0 25%,#fff 0 50%) 0 0/10px 10px}
+.swatch:hover{box-shadow:0 0 0 1px var(--charcoal)}
+.swatch.on{box-shadow:0 0 0 2px var(--charcoal)}
+.pick-label .sw-name{font-weight:700;color:var(--ink)}
