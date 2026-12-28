@@ -36,6 +36,8 @@
     var cur = opts.filter(function (x) { return x.el.value === sel.value; })[0] || opts[0];
     var state = { key: cur.parts.key, color: cur.parts.color, shackle: cur.parts.shackle };
 
+    var cimg = null; try { cimg = card.dataset.colorImg ? JSON.parse(card.dataset.colorImg) : null; } catch (e) {}
+    if (cimg) Object.keys(cimg).forEach(function (c) { var i = new Image(); i.src = cimg[c]; });
     var wrap = document.createElement("div");
     wrap.className = "pick";
     var uid = sel.id || ("p" + Math.random().toString(36).slice(2));
@@ -73,6 +75,7 @@
         b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
       });
       var nm = $(".sw-name", wrap); if (nm) nm.textContent = state.color || "";
+      if (cimg && state.color && cimg[state.color]) { var im = $(".pcard-img img", card); if (im && im.getAttribute("src") !== cimg[state.color]) { im.setAttribute("src", cimg[state.color]); im.removeAttribute("srcset"); } }
       if (sel.value !== hit.el.value) { sel.value = hit.el.value; sel.dispatchEvent(new Event("change")); }
     }
     $$(".key-btn", wrap).forEach(function (b) { b.addEventListener("click", function () { state.key = b.dataset.key; apply("key"); }); });
