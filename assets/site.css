@@ -22,4 +22,5 @@
 /* Section separation: alternate white and light grey backgrounds */
 .hero,.s-pagehead{background:var(--g100)}
 #what,#how,#ordering{background:var(--white,#fff)}
-#shop:not(.s-catalog),#pink-rekeyable,#faq{background:var(--g100)}
+#pink-rekeyable,#faq{background:var(--g100)}
+#shop:not(.s-catalog){background:#F5F4F5}
