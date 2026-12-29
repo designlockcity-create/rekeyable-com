@@ -51,3 +51,13 @@
 
 /* step labels like "Step 1": let the green box grow to fit */
 .steps .num{width:fit-content;min-width:38px;padding:0 12px;white-space:nowrap}
+
+/* slight radius on buttons, inputs and outlined boxes */
+.btn,.cart-btn,.menu-btn,.chip,.fchip,.key-btn,.var-select,.qty-in,.ci .ci-q button,
+input[type="text"],input[type="email"],input[type="tel"],input[type="number"],input[type="search"],textarea,select{border-radius:6px}
+.cart-btn b{border-radius:4px}
+.steps li,.panel,.tag,.request-box,.pink-card,.pink-card .pink-img,.pcard,.s-contact-card{border-radius:8px;overflow:hidden}
+.c-table{border-collapse:separate;border-spacing:0;border-radius:8px;overflow:hidden}
+.c-table tbody tr:last-child th,.c-table tbody tr:last-child td{border-bottom:0}
+.steps .num,.pcard-model{border-radius:4px}
+.hero-fig{border-radius:8px;overflow:hidden}
