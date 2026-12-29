@@ -48,3 +48,6 @@
 /* pink intro paragraph matches the heading width */
 .pink-head{width:fit-content;max-width:100%}
 .pink-head .sec-lede{max-width:none;contain:inline-size}
+
+/* step labels like "Step 1": let the green box grow to fit */
+.steps .num{width:fit-content;min-width:38px;padding:0 12px;white-space:nowrap}
