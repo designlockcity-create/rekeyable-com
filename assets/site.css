@@ -31,8 +31,6 @@
 .sec h2,.request h2,.s-faq-group h2{max-width:none}
 @media (min-width:901px){
   #cores .c-cols{grid-template-columns:1fr;gap:28px}
-  .request-in{grid-template-columns:1fr;gap:28px}
-  .request-box{max-width:460px}
 }
 
 /* light grey borders: cylinder/core panels, keying cards, keying table */
