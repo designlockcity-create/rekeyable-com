@@ -11,10 +11,53 @@
 .s-faq-group{margin-bottom:40px}
 .s-faq-group h2{font-size:24px}
 .s-contact{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.s-contact-card{border:2px solid var(--ink);background:#fff;padding:26px;box-shadow:8px 8px 0 var(--green)}
+.s-contact-card{border:0;background:#fff;padding:26px;box-shadow:8px 8px 0 var(--green)}
 .s-contact-card h2{font-size:26px;margin-bottom:8px}
 .s-contact-card p{color:var(--charcoal)}
 .s-phone{display:block;font-size:34px;font-weight:800;color:var(--ink);text-decoration:none;margin:4px 0 10px}
 .s-contact-card .btn{margin-top:8px}
 .s-small{font-size:13px;margin-top:12px}
 @media (max-width:900px){.s-contact{grid-template-columns:1fr}.s-pagehead{padding:28px 0 30px}}
+
+/* Section separation: alternate white and light grey backgrounds */
+.hero,.s-pagehead{background:var(--g100)}
+#what,#how,#ordering{background:var(--white,#fff)}
+#pink-rekeyable,#faq{background:var(--g100)}
+#shop:not(.s-catalog){background:#F5F4F5}
+
+#ordering .steps li,#how .steps li{border:1px solid var(--g300)}
+
+/* h2 on one line (desktop) */
+.sec h2,.request h2,.s-faq-group h2{max-width:none}
+@media (min-width:901px){
+  #cores .c-cols{grid-template-columns:1fr;gap:28px}
+}
+
+/* light grey borders: cylinder/core panels, keying cards, keying table */
+#cores .panel{border:1px solid var(--g300)}
+.tag{border:1px solid var(--g300);clip-path:none}
+.c-table{border:1px solid var(--g300)}
+.c-table th,.c-table td{border-bottom:1px solid var(--g300)}
+.c-table thead th{border-bottom-color:var(--ink)}
+
+/* pink cards: no black bar; brand in black, SKU right-aligned on the same line */
+.pink-card .pcard-tag{background:none;color:var(--ink);padding:0 0 8px;flex-wrap:nowrap;gap:10px}
+.pink-card .pcard-tag > span:first-child{white-space:nowrap}
+.pink-card .pcard-model{margin-left:auto;white-space:nowrap;color:#fff}
+
+/* pink intro paragraph matches the heading width */
+.pink-head{width:fit-content;max-width:100%}
+.pink-head .sec-lede{max-width:none;contain:inline-size}
+
+/* step labels like "Step 1": let the green box grow to fit */
+.steps .num{width:fit-content;min-width:38px;padding:0 12px;white-space:nowrap}
+
+/* slight radius on buttons, inputs and outlined boxes */
+.btn,.cart-btn,.menu-btn,.chip,.fchip,.key-btn,.var-select,.qty-in,.ci .ci-q button,
+input[type="text"],input[type="email"],input[type="tel"],input[type="number"],input[type="search"],textarea,select{border-radius:6px}
+.cart-btn b{border-radius:4px}
+.steps li,.panel,.tag,.request-box,.pink-card,.pink-card .pink-img,.pcard,.s-contact-card{border-radius:8px;overflow:hidden}
+.c-table{border-collapse:separate;border-spacing:0;border-radius:8px;overflow:hidden}
+.c-table tbody tr:last-child th,.c-table tbody tr:last-child td{border-bottom:0}
+.steps .num,.pcard-model{border-radius:4px}
+.hero-fig{border-radius:8px;overflow:hidden}
