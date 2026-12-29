@@ -44,3 +44,7 @@
 .pink-card .pcard-tag{background:none;color:var(--ink);padding:0 0 8px;flex-wrap:nowrap;gap:10px}
 .pink-card .pcard-tag > span:first-child{white-space:nowrap}
 .pink-card .pcard-model{margin-left:auto;white-space:nowrap;color:#fff}
+
+/* pink intro paragraph matches the heading width */
+.pink-head{width:fit-content;max-width:100%}
+.pink-head .sec-lede{max-width:none;contain:inline-size}
