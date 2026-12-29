@@ -247,7 +247,7 @@ h1 span,h2 span{color:var(--green)}
 .pick-row{display:flex;flex-direction:column;gap:5px}
 .pick-label{font:700 11px "Archivo";letter-spacing:.08em;text-transform:uppercase;color:var(--charcoal)}
 .key-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.key-btn{font:700 11.5px "Archivo";letter-spacing:.03em;line-height:1.2;padding:9px 4px;border:1.5px solid var(--g300);background:#fff;color:var(--ink);cursor:pointer;text-align:center}
+.key-btn{font:500 13px "Archivo";letter-spacing:.03em;line-height:1.2;padding:9px 4px;border:1.5px solid var(--g300);background:#fff;color:var(--ink);cursor:pointer;text-align:center}
 .key-btn:hover{border-color:var(--charcoal)}
 .key-btn.on{background:var(--charcoal);border-color:var(--charcoal);color:#fff}
 .key-btn:disabled{opacity:.4;cursor:not-allowed}
