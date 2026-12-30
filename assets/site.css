@@ -66,9 +66,9 @@ input[type="text"],input[type="email"],input[type="tel"],input[type="number"],in
 .a-hero .definition{margin:26px 0 22px;padding:6px 0 6px 18px;max-width:none;text-wrap:balance}
 .a-hero .lede{max-width:none;text-wrap:pretty}
 
-/* Add to cart + hero shop button: blue */
-.add-btn,.hero-cta .btn-solid{background:#3E5E80;border-color:#3E5E80;color:#fff}
-.add-btn:hover,.hero-cta .btn-solid:hover{background:#304A66;border-color:#304A66}
+/* Hero shop button: blue */
+.hero-cta .btn-solid{background:#3E5E80;border-color:#3E5E80;color:#fff}
+.hero-cta .btn-solid:hover{background:#304A66;border-color:#304A66}
 
 /* SKU labels: blue */
 .pcard-model{background:#3E5E80}
@@ -76,3 +76,6 @@ input[type="text"],input[type="email"],input[type="tel"],input[type="number"],in
 /* Selected filters + Show more: blue */
 .fchip.on,.chip.on,#showMore{background:#3E5E80;border-color:#3E5E80;color:#fff}
 #showMore:hover{background:#304A66;border-color:#304A66}
+
+/* Selected keying button: blue */
+.key-btn.on{background:#3E5E80;border-color:#3E5E80;color:#fff}
