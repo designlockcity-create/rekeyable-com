@@ -1,6 +1,6 @@
 /* Home D: blend of A (split hero, explainer cards, KD/KA/MK cards), B (filterable shop), C (contents, steps, table, FAQ).
    Same palette as styles.css. */
-.d-tocbar{background:var(--ink);color:#fff;border-bottom:6px solid var(--green)}
+.d-tocbar{background:var(--ink);color:#fff}
 .d-tocbar-in{display:flex;align-items:center;gap:22px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
 .d-tocbar p{margin:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#9fd9bd;white-space:nowrap}
 .d-tocbar ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 4px;counter-reset:toc}
