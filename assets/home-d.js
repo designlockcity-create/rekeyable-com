@@ -26,7 +26,6 @@
       : "Showing " + shown + " of " + matched.length + (filtered ? " matching" : "") + " (" + cards.length + " models)";
     empty.hidden = matched.length > 0;
     if (more) more.hidden = matched.length <= limit;
-    if (more && !more.hidden) more.textContent = "Show more on this page (" + (matched.length - shown) + " more)";
   }
   chips.forEach(function (ch) {
     ch.addEventListener("click", function () {

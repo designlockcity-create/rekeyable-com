@@ -72,3 +72,7 @@ input[type="text"],input[type="email"],input[type="tel"],input[type="number"],in
 
 /* SKU labels: blue */
 .pcard-model{background:#3E5E80}
+
+/* Selected filters + Show more: blue */
+.fchip.on,.chip.on,#showMore{background:#3E5E80;border-color:#3E5E80;color:#fff}
+#showMore:hover{background:#304A66;border-color:#304A66}
