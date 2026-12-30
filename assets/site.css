@@ -79,3 +79,6 @@ input[type="text"],input[type="email"],input[type="tel"],input[type="number"],in
 
 /* Selected keying button: blue */
 .key-btn.on{background:#3E5E80;border-color:#3E5E80;color:#fff}
+
+/* intro text that runs the full page width */
+.s-pagehead .lede.wide{max-width:none;text-wrap:pretty}
