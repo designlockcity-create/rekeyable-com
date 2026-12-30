@@ -89,3 +89,10 @@ input[type="text"],input[type="email"],input[type="tel"],input[type="number"],in
 
 /* white boxes on white: light grey outline (replaces the old green lines) */
 #what .panel,.s-contact-card{border:1px solid var(--g300)}
+
+/* step numbers, pink card links and picked buttons: blue */
+.steps .num{background:#3E5E80}
+.pink-card a.pink-link{color:#3E5E80;text-decoration-color:#3E5E80}
+.pink-card a.pink-link:hover{color:#304A66}
+.btn-blue{background:#3E5E80;border-color:#3E5E80;color:#fff}
+.btn-blue:hover{background:#304A66;border-color:#304A66}
