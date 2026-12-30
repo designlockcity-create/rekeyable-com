@@ -67,18 +67,18 @@ input[type="text"],input[type="email"],input[type="tel"],input[type="number"],in
 .a-hero .lede{max-width:none;text-wrap:pretty}
 
 /* Hero shop button: blue */
-.hero-cta .btn-solid{background:#3E5E80;border-color:#3E5E80;color:#fff}
-.hero-cta .btn-solid:hover{background:#304A66;border-color:#304A66}
+.hero-cta .btn-solid{background:#233548;border-color:#233548;color:#fff}
+.hero-cta .btn-solid:hover{background:#162330;border-color:#162330}
 
 /* SKU labels: blue */
-.pcard-model{background:#3E5E80}
+.pcard-model{background:#233548}
 
 /* Selected filters + Show more: blue */
-.fchip.on,.chip.on,#showMore{background:#3E5E80;border-color:#3E5E80;color:#fff}
-#showMore:hover{background:#304A66;border-color:#304A66}
+.fchip.on,.chip.on,#showMore{background:#233548;border-color:#233548;color:#fff}
+#showMore:hover{background:#162330;border-color:#162330}
 
 /* Selected keying button: blue */
-.key-btn.on{background:#3E5E80;border-color:#3E5E80;color:#fff}
+.key-btn.on{background:#233548;border-color:#233548;color:#fff}
 
 /* intro text that runs the full page width */
 .s-pagehead .lede.wide{max-width:none;text-wrap:pretty}
@@ -91,8 +91,8 @@ input[type="text"],input[type="email"],input[type="tel"],input[type="number"],in
 #what .panel,.s-contact-card{border:1px solid var(--g300)}
 
 /* step numbers, pink card links and picked buttons: blue */
-.steps .num{background:#3E5E80}
-.pink-card a.pink-link{color:#3E5E80;text-decoration-color:#3E5E80}
-.pink-card a.pink-link:hover{color:#304A66}
-.btn-blue{background:#3E5E80;border-color:#3E5E80;color:#fff}
-.btn-blue:hover{background:#304A66;border-color:#304A66}
+.steps .num{background:#233548}
+.pink-card a.pink-link{color:#233548;text-decoration-color:#233548}
+.pink-card a.pink-link:hover{color:#162330}
+.btn-blue{background:#233548;border-color:#233548;color:#fff}
+.btn-blue:hover{background:#162330;border-color:#162330}
