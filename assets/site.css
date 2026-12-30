@@ -86,3 +86,6 @@ input[type="text"],input[type="email"],input[type="tel"],input[type="number"],in
 /* How it works: paragraphs use the full width of their area */
 .full-text p,.full-text .wrap.narrow,#how p{max-width:none;text-wrap:pretty}
 .full-text .s-pagehead .lede,.full-text .request p{max-width:none}
+
+/* white boxes on white: light grey outline (replaces the old green lines) */
+#what .panel,.s-contact-card{border:1px solid var(--g300)}
