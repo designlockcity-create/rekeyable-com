@@ -69,3 +69,6 @@ input[type="text"],input[type="email"],input[type="tel"],input[type="number"],in
 /* Add to cart + hero shop button: Lock City blue */
 .add-btn,.hero-cta .btn-solid{background:#255C97;border-color:#255C97;color:#fff}
 .add-btn:hover,.hero-cta .btn-solid:hover{background:#1D4A7A;border-color:#1D4A7A}
+
+/* SKU labels: Lock City blue */
+.pcard-model{background:#255C97}
