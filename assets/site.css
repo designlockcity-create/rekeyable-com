@@ -82,3 +82,7 @@ input[type="text"],input[type="email"],input[type="tel"],input[type="number"],in
 
 /* intro text that runs the full page width */
 .s-pagehead .lede.wide{max-width:none;text-wrap:pretty}
+
+/* How it works: paragraphs use the full width of their area */
+.full-text p,.full-text .wrap.narrow,#how p{max-width:none;text-wrap:pretty}
+.full-text .s-pagehead .lede,.full-text .request p{max-width:none}
