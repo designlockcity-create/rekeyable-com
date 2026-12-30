@@ -1,6 +1,6 @@
 /* Sitewide pages in Home D's design. Same palette as styles.css. */
-.main-nav a.on{color:var(--green);text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:6px}
-.s-pagehead{background:var(--g50);border-bottom:6px solid var(--green);padding:40px 0 40px}
+.main-nav a.on{color:var(--green);text-decoration:none}
+.s-pagehead{background:var(--g50);padding:40px 0 40px}
 .s-pagehead h1{font-size:clamp(32px,4.2vw,52px);margin:6px 0 14px}
 .s-pagehead .lede{max-width:70ch;color:var(--charcoal);font-size:17px;margin:0}
 .s-crumbs{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--charcoal);margin-bottom:18px}
@@ -11,7 +11,7 @@
 .s-faq-group{margin-bottom:40px}
 .s-faq-group h2{font-size:24px}
 .s-contact{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.s-contact-card{border:0;background:#fff;padding:26px;box-shadow:8px 8px 0 var(--green)}
+.s-contact-card{border:0;background:#fff;padding:26px}
 .s-contact-card h2{font-size:26px;margin-bottom:8px}
 .s-contact-card p{color:var(--charcoal)}
 .s-phone{display:block;font-size:34px;font-weight:800;color:var(--ink);text-decoration:none;margin:4px 0 10px}
@@ -25,7 +25,7 @@
 #pink-rekeyable,#faq{background:var(--g100)}
 #shop:not(.s-catalog){background:#F5F4F5}
 
-#ordering .steps li,#how .steps li{border:1px solid var(--g300)}
+#ordering .steps li,#how .steps li,#steps .steps li,.steps li.outlined{border:1px solid var(--g300)}
 
 /* h2 on one line (desktop) */
 .sec h2,.request h2,.s-faq-group h2{max-width:none}
@@ -61,3 +61,41 @@ input[type="text"],input[type="email"],input[type="tel"],input[type="number"],in
 .c-table tbody tr:last-child th,.c-table tbody tr:last-child td{border-bottom:0}
 .steps .num,.pcard-model{border-radius:4px}
 .hero-fig{border-radius:8px;overflow:hidden}
+
+/* hero intro: even spacing around the green-bar paragraph, no stray last words */
+.a-hero .definition{margin:26px 0 22px;padding:6px 0 6px 18px;max-width:none;text-wrap:balance}
+.a-hero .lede{max-width:none;text-wrap:pretty}
+
+/* Hero shop button: blue */
+.hero-cta .btn-solid{background:#233548;border-color:#233548;color:#fff}
+.hero-cta .btn-solid:hover{background:#162330;border-color:#162330}
+
+/* SKU labels: blue */
+.pcard-model{background:#233548}
+
+/* Selected filters + Show more: blue */
+.fchip.on,.chip.on,#showMore{background:#233548;border-color:#233548;color:#fff}
+#showMore:hover{background:#162330;border-color:#162330}
+
+/* Selected keying button: blue */
+.key-btn.on{background:#233548;border-color:#233548;color:#fff}
+
+/* intro text that runs the full page width */
+.s-pagehead .lede.wide{max-width:none;text-wrap:pretty}
+
+/* How it works: paragraphs use the full width of their area */
+.full-text p,.full-text .wrap.narrow,#how p{max-width:none;text-wrap:pretty}
+.full-text .s-pagehead .lede,.full-text .request p{max-width:none}
+
+/* white boxes on white: light grey outline (replaces the old green lines) */
+#what .panel,.s-contact-card{border:1px solid var(--g300)}
+
+/* step numbers, pink card links and picked buttons: blue */
+.steps .num{background:#233548}
+.pink-card a.pink-link{color:#233548;text-decoration-color:#233548}
+.pink-card a.pink-link:hover{color:#162330}
+.btn-blue,.request-box .btn-solid{background:#233548;border-color:#233548;color:#fff}
+.btn-blue:hover,.request-box .btn-solid:hover{background:#162330;border-color:#162330}
+
+/* no single words left alone on the last line of box lists */
+.panel li{text-wrap:pretty}
