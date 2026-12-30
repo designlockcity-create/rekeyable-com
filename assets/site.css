@@ -65,3 +65,7 @@ input[type="text"],input[type="email"],input[type="tel"],input[type="number"],in
 /* hero intro: even spacing around the green-bar paragraph, no stray last words */
 .a-hero .definition{margin:26px 0 22px;padding:6px 0 6px 18px;max-width:none;text-wrap:balance}
 .a-hero .lede{max-width:none;text-wrap:pretty}
+
+/* Add to cart: Lock City blue */
+.add-btn{background:#255C97;border-color:#255C97;color:#fff}
+.add-btn:hover{background:#1D4A7A;border-color:#1D4A7A}
