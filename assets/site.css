@@ -61,3 +61,7 @@ input[type="text"],input[type="email"],input[type="tel"],input[type="number"],in
 .c-table tbody tr:last-child th,.c-table tbody tr:last-child td{border-bottom:0}
 .steps .num,.pcard-model{border-radius:4px}
 .hero-fig{border-radius:8px;overflow:hidden}
+
+/* hero intro: even spacing around the green-bar paragraph, no stray last words */
+.a-hero .definition{margin:26px 0 22px;padding:6px 0 6px 18px;max-width:none;text-wrap:balance}
+.a-hero .lede{max-width:none;text-wrap:pretty}
