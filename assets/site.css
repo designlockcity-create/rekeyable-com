@@ -25,7 +25,7 @@
 #pink-rekeyable,#faq{background:var(--g100)}
 #shop:not(.s-catalog){background:#F5F4F5}
 
-#ordering .steps li,#how .steps li,#steps .steps li{border:1px solid var(--g300)}
+#ordering .steps li,#how .steps li,#steps .steps li,.steps li.outlined{border:1px solid var(--g300)}
 
 /* h2 on one line (desktop) */
 .sec h2,.request h2,.s-faq-group h2{max-width:none}
