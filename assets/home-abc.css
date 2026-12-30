@@ -9,7 +9,7 @@
 .a-fig img{aspect-ratio:1/1;object-fit:contain;padding:18px;background:#fff}
 
 /* B: catalog-first */
-.b-hero{background:var(--charcoal);color:#fff;border-bottom:6px solid var(--green)}
+.b-hero{background:var(--charcoal);color:#fff}
 .b-hero-in{display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:center;padding-top:40px;padding-bottom:40px}
 .b-hero h1{color:#fff;font-size:clamp(32px,4vw,52px)}
 .b-hero h1 span{color:#fff;border-bottom:4px solid var(--green)}
