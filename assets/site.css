@@ -94,8 +94,8 @@ input[type="text"],input[type="email"],input[type="tel"],input[type="number"],in
 .steps .num{background:#233548}
 .pink-card a.pink-link{color:#233548;text-decoration-color:#233548}
 .pink-card a.pink-link:hover{color:#162330}
-.btn-blue{background:#233548;border-color:#233548;color:#fff}
-.btn-blue:hover{background:#162330;border-color:#162330}
+.btn-blue,.request-box .btn-solid{background:#233548;border-color:#233548;color:#fff}
+.btn-blue:hover,.request-box .btn-solid:hover{background:#162330;border-color:#162330}
 
 /* no single words left alone on the last line of box lists */
 .panel li{text-wrap:pretty}
